@@ -13,10 +13,26 @@ public readonly unsafe struct SDLString
 	/// <summary>The marshalled <see langword="string"/> value.</summary>
 	/// <remarks>This will convert the <see cref="Pointer"/> to the <see langword="string"/> with each access, if necessary you should save the returned value.</remarks>
 	public readonly string? String => Marshal.PtrToStringUTF8((nint)Pointer);
+
+	/// <summary>Calculates the length of the UTF-8 string.</summary>
+	public readonly int Length
+	{
+		get
+		{
+			int length = 0;
+			while (Pointer[length] is not 0)
+				length++;
+
+			return length;
+		}
+	}
+
+	/// <summary>Gets the UTF-8 string as a readonly byte span.</summary>
+	public readonly ReadOnlySpan<byte> Span => new(Pointer, Length);
 	#endregion
 
 	#region Constructors
-	/// <summary>Creates a new <see cref="LowLevel.SDLString"/> value.</summary>
+	/// <summary>Creates a new <see cref="SDLString"/> value.</summary>
 	/// <param name="pointer">The raw pointer to the UTF-8 string, this pointer should be owned by SDL3.</param>
 	public SDLString(byte* pointer) => Pointer = pointer;
 	#endregion
