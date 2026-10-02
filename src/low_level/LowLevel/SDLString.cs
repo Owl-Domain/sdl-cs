@@ -60,6 +60,5 @@ internal static unsafe class SDLStringMarshaller
 	#region Functions
 	public static byte* ConvertToUnmanaged(SDLString managed) => throw new NotSupportedException($"Only strings owned by SDL3 should be converted.");
 	public static SDLString ConvertToManaged(byte* pointer) => new(pointer);
-	public static void Free(byte* _) { /* The string is owned by SDL3, .NET should not free it. */ }
 	#endregion
 }
