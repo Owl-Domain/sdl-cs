@@ -19,7 +19,7 @@ partial class SDL
 		[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 		private readonly ulong _timestamp;
 
-		/// <summary>The associated display.</summary>
+		/// <summary>The id of the display that the event is for.</summary>
 		public readonly DisplayId DisplayId;
 
 		/// <summary>Event dependent data.</summary>

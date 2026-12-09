@@ -8,6 +8,7 @@ partial class SDL
 	/// </summary>
 	/// <remarks>If the display is disconnected and reconnected then it will get a new id.</remarks>
 	[NativeMarshalling(typeof(DisplayIdMarshaller))]
+	[StructLayout(LayoutKind.Sequential)]
 	[DebuggerDisplay($"{{{nameof(DebuggerDisplay)}(), nq}}")]
 	public readonly record struct DisplayId : IId
 	{

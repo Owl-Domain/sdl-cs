@@ -35,10 +35,47 @@ partial class SDL
 		[FieldOffset(0)]
 		public readonly CommonEvent Common;
 
-		/// <summary>The event containing the information for display events.</summary>
+		/// <summary>The information for display events.</summary>
 		/// <remarks>This is only available if the event is a display event.</remarks>
 		[FieldOffset(0)]
 		public readonly DisplayEvent Display;
+
+		/// <summary>The information for window events.</summary>
+		/// <remarks>This is only available if the event is a window event.</remarks>
+		[FieldOffset(0)]
+		public readonly WindowEvent Window;
+		#endregion
+
+		#region Methods
+		/// <summary>Checks whether the event is a display event.</summary>
+		/// <param name="display">The information relating to the display event.</param>
+		/// <returns><see langword="true"/> if the event is a display event, <see langword="false"/> otherwise.</returns>
+		public bool IsDisplay(out DisplayEvent display)
+		{
+			if (Type.IsForDisplay)
+			{
+				display = Display;
+				return true;
+			}
+
+			display = default;
+			return false;
+		}
+
+		/// <summary>Checks whether the event is a window event.</summary>
+		/// <param name="window">The information relating to the window event.</param>
+		/// <returns><see langword="true"/> if the event is a window event, <see langword="false"/> otherwise.</returns>
+		public bool IsWindow(out WindowEvent window)
+		{
+			if (Type.IsForWindow)
+			{
+				window = Window;
+				return true;
+			}
+
+			window = default;
+			return false;
+		}
 		#endregion
 
 		#region Helpers

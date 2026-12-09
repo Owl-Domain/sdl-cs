@@ -7,6 +7,7 @@ partial class SDL
 	/// Represents an id for an SDL window.
 	/// </summary>
 	[NativeMarshalling(typeof(WindowIdMarshaller))]
+	[StructLayout(LayoutKind.Sequential)]
 	[DebuggerDisplay($"{{{nameof(DebuggerDisplay)}(), nq}}")]
 	public readonly struct WindowId : IId
 	{
