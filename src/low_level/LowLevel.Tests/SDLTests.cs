@@ -84,14 +84,22 @@ public sealed class SDLTests
 
 	private static bool IsNameSimilarEnough(string functionName, string entryPoint)
 	{
+		static string? TrimPrefix(string? value, string prefix)
+		{
+			if (value is not null && value.StartsWith(prefix))
+				return value[prefix.Length..];
+
+			return null;
+		}
+
 		functionName = functionName.Trim('_');
 
 		ReadOnlySpan<string?> checks =
 		[
 			entryPoint,
 			entryPoint.Replace("_", ""),
-			entryPoint.StartsWith("SDL_") ? entryPoint["SDL_".Length..] : null,
-			entryPoint.StartsWith("SDL_") ? entryPoint["SDL_".Length..].Replace("_", "") : null,
+			TrimPrefix(entryPoint, "SDL_"),
+			TrimPrefix(entryPoint, "SDL_")?.Replace("_", ""),
 		];
 
 		foreach (string? check in checks)

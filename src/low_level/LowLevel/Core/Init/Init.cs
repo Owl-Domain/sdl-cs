@@ -43,32 +43,32 @@ unsafe partial class SDL
 	[return: MarshalAs(BoolType)]
 	public static partial bool SetAppMetadata(string? name, string? version, string? identifier);
 
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadata")]
+	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
 	public static partial bool SetAppMetadataProperty(byte* name, byte* value);
 
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadata")]
+	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
 	public static partial bool SetAppMetadataProperty(byte* name, ReadOnlySpan<byte> value);
 
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadata", StringMarshalling = StringMarshalling.Utf8)]
+	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty", StringMarshalling = StringMarshalling.Utf8)]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
 	public static partial bool SetAppMetadataProperty(byte* name, string? value);
 
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadata", StringMarshalling = StringMarshalling.Utf8)]
+	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty", StringMarshalling = StringMarshalling.Utf8)]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
 	public static partial bool SetAppMetadataProperty(string name, byte* value);
 
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadata", StringMarshalling = StringMarshalling.Utf8)]
+	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty", StringMarshalling = StringMarshalling.Utf8)]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
 	public static partial bool SetAppMetadataProperty(string name, ReadOnlySpan<byte> value);
 
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadata", StringMarshalling = StringMarshalling.Utf8)]
+	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty", StringMarshalling = StringMarshalling.Utf8)]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
 	public static partial bool SetAppMetadataProperty(string name, string? value);
