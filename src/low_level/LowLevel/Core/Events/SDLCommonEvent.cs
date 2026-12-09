@@ -1,4 +1,4 @@
-namespace OwlDomain.SDL3.LowLevel;
+namespace OwlDomain.SDL3;
 
 /// <summary>
 /// Represents the common properties in all SDL3 events.

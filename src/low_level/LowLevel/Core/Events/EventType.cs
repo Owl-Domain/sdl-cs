@@ -1,4 +1,4 @@
-namespace OwlDomain.SDL3.LowLevel;
+namespace OwlDomain.SDL3;
 
 /// <summary>
 /// Represents the type of an SDL3 event.

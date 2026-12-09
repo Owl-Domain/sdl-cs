@@ -1,4 +1,4 @@
-namespace OwlDomain.SDL3.LowLevel;
+namespace OwlDomain.SDL3;
 
 /// <summary>
 /// Contains the low-level bindings for <see href="https://wiki.libsdl.org/SDL3/FrontPage">SDL3</see>.

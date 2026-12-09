@@ -1,4 +1,4 @@
-namespace OwlDomain.SDL3.LowLevel;
+namespace OwlDomain.SDL3;
 
 /// <summary>
 /// 	Represents a raw UTF-8 <see langword="string"/> that is owned by SDL3.

@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace OwlDomain.SDL3.LowLevel;
+namespace OwlDomain.SDL3;
 
 unsafe partial class SDL
 {

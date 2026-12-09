@@ -1,4 +1,4 @@
-namespace OwlDomain.SDL3.LowLevel;
+namespace OwlDomain.SDL3;
 
 [NativeMarshalling(typeof(SDLRendererMarshaller))]
 public readonly unsafe struct SDLRenderer : ISDLPointer
