@@ -1,24 +1,41 @@
 namespace OwlDomain.SDL3.LowLevel;
 
+/// <summary>
+/// Represents the common properties in all SDL3 events.
+/// </summary>
 public interface ISDLCommonEvent
 {
 	#region Properties
+	/// <summary>The type of the event.</summary>
 	EventType Type { get; }
-	ulong Timestamp { get; }
+
+	/// <summary>The time stamp when the event was received.</summary>
+	TimeSpan Timestamp { get; }
 	#endregion
 }
 
+/// <summary>
+/// Represents the information for all SDL3 events.
+/// </summary>
 [StructLayout(LayoutKind.Sequential)]
 public readonly struct SDLCommonEvent : ISDLCommonEvent
 {
 	#region Fields
-	public readonly EventType Type;
+	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
+	private readonly EventType _type;
+
+	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
 	private readonly uint _reserved;
-	public readonly ulong Timestamp;
+
+	[DebuggerBrowsable(DebuggerBrowsableState.Never)]
+	private readonly ulong _timestamp;
 	#endregion
 
 	#region Properties
-	EventType ISDLCommonEvent.Type => Type;
-	ulong ISDLCommonEvent.Timestamp => Timestamp;
+	/// <inheritdoc/>
+	public EventType Type => _type;
+
+	/// <inheritdoc/>
+	public TimeSpan Timestamp => TimeSpan.FromNanoseconds(_timestamp);
 	#endregion
 }
