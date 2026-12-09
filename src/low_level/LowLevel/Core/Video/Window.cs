@@ -1,60 +1,36 @@
 namespace OwlDomain.SDL3;
 
-unsafe partial class SDL
+partial class SDL
 {
-	#region Create window functions
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindow")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial SDLWindow CreateWindow(byte* title, int width, int height, WindowFlags flags);
+	#region Nested types
+	[NativeMarshalling(typeof(WindowMarshaller))]
+	public readonly unsafe struct Window : IPointer
+	{
+		#region Properties
+		/// <inheritdoc/>
+		public void* Pointer { get; }
 
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindow")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial SDLWindow CreateWindow(ReadOnlySpan<byte> title, int width, int height, WindowFlags flags);
+		/// <inheritdoc/>
+		public bool IsValid => Pointer is not null;
+		#endregion
 
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindow", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial SDLWindow CreateWindow(string title, int width, int height, WindowFlags flags);
-	#endregion
+		#region Constructors
+		public Window(void* pointer) => Pointer = pointer;
+		#endregion
 
-	#region Create window & renderer functions
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindowAndRenderer")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool CreateWindowAndRenderer(byte* title, int width, int height, WindowFlags flags, out void* window, out void* renderer);
+		#region Operators
+		public static implicit operator void*(Window window) => window.Pointer;
+		public static implicit operator bool(Window window) => window.IsValid;
+		#endregion
+	}
 
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindowAndRenderer")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool CreateWindowAndRenderer(byte* title, int width, int height, WindowFlags flags, out SDLWindow window, out SDLRenderer renderer);
-
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindowAndRenderer")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool CreateWindowAndRenderer(ReadOnlySpan<byte> title, int width, int height, WindowFlags flags, out void* window, out void* renderer);
-
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindowAndRenderer")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool CreateWindowAndRenderer(ReadOnlySpan<byte> title, int width, int height, WindowFlags flags, out SDLWindow window, out SDLRenderer renderer);
-
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindowAndRenderer", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool CreateWindowAndRenderer(string title, int width, int height, WindowFlags flags, out void* window, out void* renderer);
-
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindowAndRenderer", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool CreateWindowAndRenderer(string title, int width, int height, WindowFlags flags, out SDLWindow window, out SDLRenderer renderer);
-	#endregion
-
-	#region Destroy window functions
-	[LibraryImport(LibName, EntryPoint = "SDL_DestroyWindow")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DestroyWindow(void* window);
-
-	[LibraryImport(LibName, EntryPoint = "SDL_DestroyWindow")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DestroyWindow(SDLWindow window);
+	[CustomMarshaller(typeof(Window), MarshalMode.Default, typeof(WindowMarshaller))]
+	internal static unsafe class WindowMarshaller
+	{
+		#region Functions
+		public static void* ConvertToUnmanaged(Window managed) => managed.Pointer;
+		public static Window ConvertToManaged(void* pointer) => new(pointer);
+		#endregion
+	}
 	#endregion
 }

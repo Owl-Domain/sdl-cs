@@ -29,7 +29,7 @@ partial class SDL
 	/// <seealso cref="ClearError"/>
 	[LibraryImport(LibName, EntryPoint = "SDL_GetError")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial SDLString GetError();
+	public static partial String GetError();
 
 	/// <summary>Clears any previous error message for this thread.</summary>
 	/// <returns>Always returns <see langword="true"/>.</returns>

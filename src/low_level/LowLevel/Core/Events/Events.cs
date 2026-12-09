@@ -16,6 +16,6 @@ partial class SDL
 	[LibraryImport(LibName, EntryPoint = "SDL_PollEvent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
-	public static partial bool PollEvent(out SDLEvent @event);
+	public static partial bool PollEvent(out Event @event);
 	#endregion
 }

@@ -17,7 +17,7 @@ unsafe partial class SDL
 	/// </remarks>
 	[LibraryImport(LibName, EntryPoint = "SDL_GetHint")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial SDLString GetHint(byte* name);
+	public static partial String GetHint(byte* name);
 
 	/// <summary>
 	/// Get the value of a hint.
@@ -31,7 +31,7 @@ unsafe partial class SDL
 	/// </remarks>
 	[LibraryImport(LibName, EntryPoint = "SDL_GetHint")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial SDLString GetHint(ReadOnlySpan<byte> name);
+	public static partial String GetHint(ReadOnlySpan<byte> name);
 
 	/// <summary>
 	/// Get the value of a hint.
@@ -45,7 +45,7 @@ unsafe partial class SDL
 	/// </remarks>
 	[LibraryImport(LibName, EntryPoint = "SDL_GetHint", StringMarshalling = StringMarshalling.Utf8)]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial SDLString GetHint(string name);
+	public static partial String GetHint(string name);
 	#endregion
 
 	#region GetHintBoolean functions
