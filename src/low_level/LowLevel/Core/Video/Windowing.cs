@@ -48,6 +48,26 @@ unsafe partial class SDL
 	public static partial bool CreateWindowAndRenderer(string title, int width, int height, WindowFlags flags, out Window window, out Renderer renderer);
 	#endregion
 
+	#region Get window id functions
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowID")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WindowId GetWindowId(void* window);
+
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowID")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WindowId GetWindowId(Window window);
+	#endregion
+
+	#region Get window from id functions
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowFromID")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Window GetWindowFromId(uint id);
+
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowFromID")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Window GetWindowFromId(WindowId id);
+	#endregion
+
 	#region Destroy window functions
 	[LibraryImport(LibName, EntryPoint = "SDL_DestroyWindow")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

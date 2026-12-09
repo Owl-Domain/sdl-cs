@@ -12,6 +12,9 @@ partial class SDL
 		/// <summary>The raw pointer.</summary>
 		void* Pointer { get; }
 
+		/// <summary>The safe pointer.</summary>
+		nint SafePointer { get; }
+
 		/// <summary>Whether the pointer is valid.</summary>
 		public bool IsValid { get; }
 		#endregion
