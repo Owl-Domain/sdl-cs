@@ -155,4 +155,92 @@ unsafe partial class SDL
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DestroyWindow(Window window);
 	#endregion
+
+	#region Set window progress state functions
+	/// <summary>Sets the state of the progress bar for the task bar icon of the given window.</summary>
+	/// <param name="window">The window whose progress bar should be modified.</param>
+	/// <param name="state">The progress state.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.4.0 as <c>SDL_SetWindowProgressState</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_SetWindowProgressState"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_SetWindowProgressState")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool SetWindowProgressState(void* window, ProgressState state);
+
+	/// <inheritdoc  cref="SetWindowProgressState(void*, ProgressState)"/>
+	[LibraryImport(LibName, EntryPoint = "SDL_SetWindowProgressState")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool SetWindowProgressState(Window window, ProgressState state);
+	#endregion
+
+	#region Get window progress state functions
+	/// <summary>Gets the state of the progress bar for the task bar icon of the given window.</summary>
+	/// <param name="window">The window whose progress bar to query.</param>
+	/// <returns>
+	/// The progress state of the given <paramref name="window"/>, or <see cref="ProgressState.Invalid"/>
+	/// on failure, call <see cref="GetError"/> for more information.
+	/// </returns>
+	/// <remarks>
+	/// This function is available since SDL 3.4.0 as <c>GetWindowProgressState</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/GetWindowProgressState"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowProgressState")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial ProgressState GetWindowProgressState(void* window);
+
+	/// <inheritdoc  cref="GetWindowProgressState(void*)"/>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowProgressState")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial ProgressState GetWindowProgressState(Window window);
+	#endregion
+
+	#region Set window progress value functions
+	/// <summary>Sets the value of the progress bar for the task bar icon of the given window.</summary>
+	/// <param name="window">The window whose progress bar should be modified.</param>
+	/// <param name="value">The progress value in the range of <c>0.0</c> to <c>1.0</c>, any value outside of that range will get clamped.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.4.0 as <c>SDL_SetWindowProgressValue</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_SetWindowProgressValue"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_SetWindowProgressValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool SetWindowProgressValue(void* window, float value);
+
+	/// <inheritdoc cref="SetWindowProgressValue(void*, float)"/>
+	[LibraryImport(LibName, EntryPoint = "SDL_SetWindowProgressValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool SetWindowProgressValue(Window window, float value);
+	#endregion
+
+	#region Get window progress value functions
+	/// <summary>Gets the value of the progress bar for the task bar icon of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window whose progress bar to query.</param>
+	/// <returns>
+	/// The progress value in the range of <c>0.0</c> to <c>1.0</c> on success,
+	/// or <c>-1.0</c> on failure, call <see cref="GetError"/> for more information.
+	/// </returns>
+	/// <remarks>
+	/// This function is available since SDL 3.4.0 as <c>SDL_GetWindowProgressValue</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowProgressValue"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowProgressValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial float GetWindowProgressValue(void* window);
+
+	/// <inheritdoc cref="GetWindowProgressValue(void*)"/>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowProgressValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial float GetWindowProgressValue(Window window);
+	#endregion
 }
