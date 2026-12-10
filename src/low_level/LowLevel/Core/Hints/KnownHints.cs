@@ -5,6 +5,13 @@ partial class SDL
 	/// <summary>
 	/// Represents a container for tha names of all of the known SDL3 hints.
 	/// </summary>
+	/// <remarks>
+	/// This list is not actually complete yet because I'm lazy.<br/>
+	/// Check the <see href="https://wiki.libsdl.org/SDL3/CategoryHints#macros">macros section</see>
+	/// on the wiki page instead for the full list.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/CategoryHints"/>.
+	/// </remarks>
 	public static class KnownHints
 	{
 		#region Constants
