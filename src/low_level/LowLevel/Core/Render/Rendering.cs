@@ -1,6 +1,6 @@
 namespace OwlDomain.SDL3;
 
-unsafe partial class SDL
+partial class SDL
 {
 	#region Get render driver functions
 	/// <summary>Gets the number of 2D rendering drivers available for the current display.</summary>
@@ -47,13 +47,18 @@ unsafe partial class SDL
 	/// The names of drivers are all simple, low-ASCII identifiers, like <c>opengl</c>, <c>direct3d12</c> or <c>metal</c>.
 	/// These never have Unicode characters, and are not meant to be proper names.
 	/// </remarks>
-	public static IReadOnlyList<String> GetRenderDrivers()
+	public static IReadOnlyList<string> GetRenderDrivers()
 	{
 		int count = GetNumRenderDrivers();
-		String[] drivers = new String[count];
+		string[] drivers = new string[count];
 
 		for (int i = 0; i < count; i++)
-			drivers[i] = GetRenderDriver(i);
+		{
+			string? driver = GetRenderDriver(i);
+			Debug.Assert(driver is not null, "SDL shouldn't report invalid drivers in this situation.");
+
+			drivers[i] = driver ?? "error";
+		}
 
 		return drivers;
 	}
@@ -76,32 +81,7 @@ unsafe partial class SDL
 	/// </remarks>
 	[LibraryImport(LibName, EntryPoint = "SDL_CreateRenderer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Renderer CreateRenderer(void* window, byte* name);
-
-	/// <inheritdoc cref="CreateRenderer(void*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateRenderer")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Renderer CreateRenderer(void* window, ReadOnlySpan<byte> name);
-
-	/// <inheritdoc cref="CreateRenderer(void*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateRenderer", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Renderer CreateRenderer(void* window, string? name);
-
-	/// <inheritdoc cref="CreateRenderer(void*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateRenderer")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Renderer CreateRenderer(Window window, byte* name);
-
-	/// <inheritdoc cref="CreateRenderer(void*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateRenderer")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Renderer CreateRenderer(Window window, ReadOnlySpan<byte> name);
-
-	/// <inheritdoc cref="CreateRenderer(void*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_CreateRenderer", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Renderer CreateRenderer(Window window, string? name);
+	public static partial Renderer CreateRenderer(Window window, String name);
 	#endregion
 
 	#region Destroy renderer functions
@@ -114,11 +94,6 @@ unsafe partial class SDL
 	/// <br/>
 	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_DestroyRenderer"/>.
 	/// </remarks>
-	[LibraryImport(LibName, EntryPoint = "SDL_DestroyRenderer")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DestroyRenderer(void* renderer);
-
-	/// <inheritdoc cref="DestroyRenderer(void*)"/>
 	[LibraryImport(LibName, EntryPoint = "SDL_DestroyRenderer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DestroyRenderer(Renderer renderer);
@@ -136,21 +111,15 @@ unsafe partial class SDL
 	/// then calls this function once per frame to present the final drawing to the user.<br/>
 	/// <br/>
 	/// The back buffer should be considered invalidated after each present; do not assume that previous contents will exist between frames.
-	/// You are strongly encouraged to call <see cref="RenderClear(void*)"/> to initialize the back buffer before starting each new frame's drawing.<br/>
+	/// You are strongly encouraged to call <see cref="RenderClear(Renderer)"/> to initialize the back buffer before starting each new frame's drawing.<br/>
 	/// <br/>
-	/// Please note, that in case of rendering to a texture - there is no need to call <see cref="RenderPresent(void*)"/>
+	/// Please note, that in case of rendering to a texture - there is no need to call <see cref="RenderPresent(Renderer)"/>
 	/// after drawing needed objects to a texture, and it should not be done.
 	/// <br/>
 	/// This function is available since SDL 3.2.0 as <c>SDL_RenderPresent</c>, and it should only be called on the main thread.<br/>
 	/// <br/>
 	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_RenderPresent"/>.
 	/// </remarks>
-	[LibraryImport(LibName, EntryPoint = "SDL_RenderPresent")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool RenderPresent(void* renderer);
-
-	/// <inheritdoc cref="RenderPresent(void*)"/>
 	[LibraryImport(LibName, EntryPoint = "SDL_RenderPresent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
@@ -169,12 +138,6 @@ unsafe partial class SDL
 	/// <br/>
 	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_RenderClear"/>.
 	/// </remarks>
-	[LibraryImport(LibName, EntryPoint = "SDL_RenderClear")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool RenderClear(void* renderer);
-
-	/// <inheritdoc cref="RenderClear(void*)"/>
 	[LibraryImport(LibName, EntryPoint = "SDL_RenderClear")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]

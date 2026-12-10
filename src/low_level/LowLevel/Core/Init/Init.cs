@@ -1,6 +1,6 @@
 namespace OwlDomain.SDL3;
 
-unsafe partial class SDL
+partial class SDL
 {
 	#region Init functions
 	/// <summary>Initializes the SDL library.</summary>
@@ -85,19 +85,7 @@ unsafe partial class SDL
 	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadata")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
-	public static partial bool SetAppMetadata(byte* name, byte* version, byte* identifier);
-
-	/// <inheritdoc cref="SetAppMetadata(byte*, byte*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadata")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool SetAppMetadata(ReadOnlySpan<byte> name, ReadOnlySpan<byte> version, ReadOnlySpan<byte> identifier);
-
-	/// <inheritdoc cref="SetAppMetadata(byte*, byte*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadata", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool SetAppMetadata(string? name, string? version, string? identifier);
+	public static partial bool SetAppMetadata(String name, String version, String identifier);
 	#endregion
 
 	#region Set app metadata property functions
@@ -106,7 +94,7 @@ unsafe partial class SDL
 	/// <param name="value">The value to set the property to, <see langword="null"/> to remove the property</param>
 	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError()"/> for more information.</returns>
 	/// <remarks>
-	/// <see cref="GetAppMetadataProperty(byte*)"/> can be used to read back the property value.
+	/// <see cref="GetAppMetadataProperty(String)"/> can be used to read back the property value.
 	/// <br/>
 	/// This function is available since SDL 3.2.0 as <c>SDL_SetAppMetadataProperty</c>, and it is thread safe, but it should be called before <see cref="Init"/>.<br/>
 	/// <br/>
@@ -115,37 +103,7 @@ unsafe partial class SDL
 	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
-	public static partial bool SetAppMetadataProperty(byte* name, byte* value);
-
-	/// <inheritdoc cref="SetAppMetadataProperty(byte*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool SetAppMetadataProperty(byte* name, ReadOnlySpan<byte> value);
-
-	/// <inheritdoc cref="SetAppMetadataProperty(byte*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool SetAppMetadataProperty(byte* name, string? value);
-
-	/// <inheritdoc cref="SetAppMetadataProperty(byte*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool SetAppMetadataProperty(string name, byte* value);
-
-	/// <inheritdoc cref="SetAppMetadataProperty(byte*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool SetAppMetadataProperty(string name, ReadOnlySpan<byte> value);
-
-	/// <inheritdoc cref="SetAppMetadataProperty(byte*, byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_SetAppMetadataProperty", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool SetAppMetadataProperty(string name, string? value);
+	public static partial bool SetAppMetadataProperty(String name, String value);
 	#endregion
 
 	#region Get app metadata property functions
@@ -153,23 +111,13 @@ unsafe partial class SDL
 	/// <param name="name">The name of the metadata property to get.</param>
 	/// <returns>The current value of the metadata property, or the default value if it is not set.</returns>
 	/// <remarks>
-	/// This function is available since SDL 3.2.0 as <c>SDL_GetAppMetadataProperty</c>, and it is thread safe, 
-	/// but other calls to <see cref="SetAppMetadataProperty(byte*, byte*)"/> might free it.<br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetAppMetadataProperty</c>, and it is thread safe,
+	/// but other calls to <see cref="SetAppMetadataProperty(String, String)"/> might free it.<br/>
 	/// <br/>
 	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetAppMetadataProperty"/>.
 	/// </remarks>
 	[LibraryImport(LibName, EntryPoint = "SDL_GetAppMetadataProperty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial String GetAppMetadataProperty(byte* name);
-
-	/// <inheritdoc cref="GetAppMetadataProperty(byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_GetAppMetadataProperty")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial String GetAppMetadataProperty(ReadOnlySpan<byte> name);
-
-	/// <inheritdoc cref="GetAppMetadataProperty(byte*)"/>
-	[LibraryImport(LibName, EntryPoint = "SDL_GetAppMetadataProperty", StringMarshalling = StringMarshalling.Utf8)]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial String GetAppMetadataProperty(string? name);
+	public static partial String GetAppMetadataProperty(String name);
 	#endregion
 }

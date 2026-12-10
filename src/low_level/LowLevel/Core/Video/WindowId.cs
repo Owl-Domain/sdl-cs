@@ -19,7 +19,7 @@ partial class SDL
 		public bool IsValid => Id is not 0;
 
 		/// <summary>Gets the window associated with the current id.</summary>
-		public Window Window => GetWindowFromId(Id);
+		public Window Window => GetWindowFromId(this);
 		#endregion
 
 		#region Constructors

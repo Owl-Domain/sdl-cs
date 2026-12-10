@@ -4,7 +4,7 @@ partial class SDL
 {
 	#region Nested types
 	/// <summary>
-	/// Contains the known app metadata property names, to use with <see cref="SetAppMetadataProperty(string, string?)"/> functions.
+	/// Contains the known app metadata property names, to use with <see cref="SetAppMetadataProperty(String, String)"/> functions.
 	/// </summary>
 	public static class AppMetadata
 	{
