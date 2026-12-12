@@ -55,8 +55,7 @@ partial class SDL
 		public string? AsString => Marshal.PtrToStringUTF8(AsSafePointer);
 
 		/// <summary>Gets the contents of the string as a span of UTF-8 bytes.</summary>
-		public ReadOnlySpan<byte> AsSpan => new(_pointer, Length);
-
+		public ReadOnlySpan<byte> AsSpan => _pointer is null ? [] : new(_pointer, Length);
 
 		/// <inheritdoc cref="IPointer.IsValid"/>
 		public nint AsSafePointer => new(_pointer);
