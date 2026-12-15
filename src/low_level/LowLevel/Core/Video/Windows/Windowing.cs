@@ -1,6 +1,6 @@
 namespace OwlDomain.SDL3;
 
-partial class SDL
+unsafe partial class SDL
 {
 	#region Create window functions
 	/// <summary>Creates a window with the specified dimensions and <paramref name="flags"/>.</summary>
@@ -45,6 +45,32 @@ partial class SDL
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
 	public static partial bool CreateWindowAndRenderer(String title, int width, int height, WindowFlags flags, out Window window, out Renderer renderer);
+
+	/// <summary>Creates a new window with the specified <paramref name="properties"/>.</summary>
+	/// <param name="properties">The properties to use to customize the window.</param>
+	/// <returns>The window that was created, or <see langword="null"/>, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// The window size is a request and may be different than expected based on the desktop layout and window manager policies.
+	/// Your application should be prepared to handle a window of any size.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_CreateWindowWithProperties</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_CreateWindowWithProperties"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_CreateWindowWithProperties")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Window CreateWindowWithProperties(PropertiesId properties);
+
+	/// <inheritdoc cref="CreateWindowAndRenderer(String, int, int, WindowFlags, out Window, out Renderer)"/>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool CreateWindow(String title, int width, int height, WindowFlags flags, out Window window, out Renderer renderer)
+	{
+		return CreateWindowAndRenderer(title, width, height, flags, out window, out renderer);
+	}
+
+	/// <inheritdoc cref="CreateWindowWithProperties(PropertiesId)"/>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static Window CreateWindow(PropertiesId properties) => CreateWindowWithProperties(properties);
 	#endregion
 
 	#region Window id functions

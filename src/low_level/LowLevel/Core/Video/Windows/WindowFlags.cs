@@ -79,7 +79,7 @@ partial class SDL
 
 		/// <summary>The window should be treated as a tooltip window.</summary>
 		/// <remarks>
-		/// A tooltip windows does not appear in the taskbar or the window list, it also 
+		/// A tooltip windows does not appear in the taskbar or the window list, it also
 		/// requires a parent window, and it does not receive mouse or keyboard focus.
 		/// </remarks>
 		Tooltip = 0x40000,
@@ -97,7 +97,7 @@ partial class SDL
 
 		/// <summary>The window is transparent to mouse input.</summary>
 		/// <remarks>Available since SDL 3.6.0.</remarks>
-		SDL_WINDOW_MOUSE_PASSTHROUGH = 0x400000,
+		MousePassthrough = 0x400000,
 
 		/// <summary>The window is usable for a Vulkan surface.</summary>
 		Vulkan = 0x10000000,

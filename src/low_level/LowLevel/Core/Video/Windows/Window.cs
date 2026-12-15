@@ -8,7 +8,7 @@ partial class SDL
 	/// </summary>
 	[NativeMarshalling(typeof(WindowMarshaller))]
 	[DebuggerDisplay($"{{{nameof(DebuggerDisplay)}(), nq}}")]
-	public readonly unsafe struct Window : IPointer
+	public readonly unsafe partial struct Window : IPointer
 	{
 		#region Properties
 		/// <inheritdoc/>
