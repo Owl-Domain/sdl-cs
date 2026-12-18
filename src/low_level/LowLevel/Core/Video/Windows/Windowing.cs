@@ -1,6 +1,6 @@
 namespace OwlDomain.SDL3;
 
-unsafe partial class SDL
+partial class SDL
 {
 	#region Create window functions
 	/// <summary>Creates a window with the specified dimensions and <paramref name="flags"/>.</summary>
@@ -71,6 +71,61 @@ unsafe partial class SDL
 	/// <inheritdoc cref="CreateWindowWithProperties(PropertiesId)"/>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static Window CreateWindow(PropertiesId properties) => CreateWindowWithProperties(properties);
+
+	/// <summary>Creates a child popup window for the specified <paramref name="parent"/> window.</summary>
+	/// <param name="parent">The parent window.</param>
+	/// <param name="offsetX">The x position of the popup window relative to the origin of the <paramref name="parent"/> window.</param>
+	/// <param name="offsetY">The y position of the popup window relative to the origin of the <paramref name="parent"/> window.</param>
+	/// <param name="width">The width of the popup window.</param>
+	/// <param name="height">The height of the popup window.</param>
+	/// <param name="flags">The flags to use for the new tooltip/popup window, <see cref="WindowFlags.Tooltip"/> or <see cref="WindowFlags.PopupMenu"/> must be set.</param>
+	/// <returns>The newly created popup window, or <see langword="null"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// The window size is a request and may be different than expected based on the desktop layout and window manager policies.
+	/// Your application should be prepared to handle a window of any size.<br/>
+	/// <br/>
+	/// The <paramref name="flags"/> must contain at least one of:
+	/// <list type="bullet">
+	/// <item><see cref="WindowFlags.Tooltip"/>: The popup window is a tooltip and will not pass any input events.</item>
+	/// <item><see cref="WindowFlags.PopupMenu"/>: The popup window is a popup menu, the top most popup menu will implicitly gain keyboard focus.</item>
+	/// </list>
+	/// The following flags are not relevant to popup window creation and will be ignored:
+	/// <list type="bullet">
+	/// <item><see cref="WindowFlags.Minimized"/>.</item>
+	/// <item><see cref="WindowFlags.Maximized"/>.</item>
+	/// <item><see cref="WindowFlags.Fullscreen"/>.</item>
+	/// <item><see cref="WindowFlags.Borderless"/>.</item>
+	/// </list>
+	/// The following flags are incompatible with the popup window creation and will cause it to fail:
+	/// <list type="bullet">
+	/// <item><see cref="WindowFlags.Utility"/>.</item>
+	/// <item><see cref="WindowFlags.Modal"/>.</item>
+	/// </list>
+	/// The parent of a popup window can be either a regular toplevel window, or another popup window.<br/>
+	/// <br/>
+	/// Popup windows cannot be minimized, maximized, made fullscreen, raised, flash, be made a modal window,
+	/// be the parent of a toplevel window, or grab the mouse and/or keyboard. Attempts to do so will fail.<br/>
+	/// <br/>
+	/// Popup windows implicitly do not have a border/decorations and do not appear
+	/// on the taskbar/dock or in lists of windows such as alt-tab menus.<br/>
+	/// <br/>
+	/// By default, popup window positions will automatically be constrained to keep the entire window within display bounds.
+	/// This can be overridden with the <see cref="Window.Properties.ConstrainPopup"/> property.<br/>
+	/// <br/>
+	/// By default, popup menus will automatically grab keyboard focus from the parent when shown. This behavior can be overridden by
+	/// setting the <see cref="WindowFlags.NotFocusable"/> flag, setting the <see cref="Window.Properties.Focusable"/> property to
+	/// <see langword="false"/>, or toggling it after creation via the <see cref="SetWindowFocusable(Window, bool)"/> function.<br/>
+	/// <br/>
+	/// If a parent window is hidden or destroyed, any child popup windows will be recursively hidden or destroyed as well.
+	/// Child popup windows not explicitly hidden will be restored when the parent is shown.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_CreatePopupWindow</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_CreatePopupWindow"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_CreatePopupWindow")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Window CreatePopupWindow(Window parent, int offsetX, int offsetY, int width, int height, WindowFlags flags);
 	#endregion
 
 	#region Window id functions
@@ -183,5 +238,133 @@ unsafe partial class SDL
 	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowProgressValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial float GetWindowProgressValue(Window window);
+	#endregion
+
+	#region State functions
+	/// <summary>Sets whether the <paramref name="window"/> may have input focus.</summary>
+	/// <param name="window">The window to set the <paramref name="focusable"/> state on.</param>
+	/// <param name="focusable">Whether the window should allow input focus.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_SetWindowFocusable</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_SetWindowFocusable"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_SetWindowFocusable")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool SetWindowFocusable(Window window, [MarshalAs(BoolType)] bool focusable);
+	#endregion
+
+	#region Window surface functions
+	/// <summary>Gets the SDL surface associated with the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to query.</param>
+	/// <returns>
+	/// The surface associated with the given <paramref name="window"/>, or <see langword="null"/>
+	/// on failure, call <see cref="GetError"/> for more information.
+	/// </returns>
+	/// <remarks>
+	/// A new surface will be created with the optimal format for the window, if necessary.
+	/// This surface will be freed when the window is destroyed. Do not free this surface.<br/>
+	/// <br/>
+	/// This surface will be invalidated if the window is resized. After resizing a
+	/// window this function must be called again to return a valid surface.<br/>
+	/// <br/>
+	/// You may not combine this with 3D or the rendering API on this window.<br/>
+	/// <br/>
+	/// This function is affected by <see cref="KnownHints.FrameBufferAcceleration"/>.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowSurface</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowSurface"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowSurface")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Surface GetWindowSurface(Window window);
+
+	/// <summary>Checks whether the given <paramref name="window"/> has a surface associated with it.</summary>
+	/// <param name="window">The window to query.</param>
+	/// <returns><see langword="true"/> if there is a surface associated with the given <paramref name="window"/>, <see langword="false"/> otherwise.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_WindowHasSurface</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_WindowHasSurface"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_WindowHasSurface")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool WindowHasSurface(Window window);
+
+	/// <summary>Destroys the surface associated with the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to update.</param>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_DestroyWindowSurface</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_DestroyWindowSurface"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_DestroyWindowSurface")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool DestroyWindowSurface(Window window);
+
+	/// <summary>Gets the <paramref name="vsync"/> value for the surface associated with the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to query.</param>
+	/// <param name="vsync">An int filled with the current vertical refresh sync interval.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// The <paramref name="vsync"/> value could either be <see cref="Surface.VSyncDisabled"/>, <see cref="Surface.VSyncAdaptive"/>
+	/// or an integer that follows the semantics of:
+	/// <list type="bullet">
+	/// <item><c>1</c>: Synchronizes the surface presentation with every vertical refresh.</item>
+	/// <item><c>2</c>: Synchronizes the surface presentation with every 2nd vertical refresh.</item>
+	/// <item><c>3</c>: Synchronizes the surface presentation with every 3rd vertical refresh, and so on.</item>
+	/// </list>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowSurfaceVSync</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowSurfaceVSync"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowSurfaceVSync")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool GetWindowSurfaceVSync(Window window, out int vsync);
+
+	/// <summary>Sets the <paramref name="vsync"/> mode for the surface associated with the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to set the <paramref name="vsync"/> mode for.</param>
+	/// <param name="vsync">The vsync mode to set for the surface associated with the given <paramref name="window"/>.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// The <paramref name="vsync"/> value could either be <see cref="Surface.VSyncDisabled"/>, <see cref="Surface.VSyncAdaptive"/>
+	/// or an integer that follows the semantics of:
+	/// <list type="bullet">
+	/// <item><c>1</c>: Synchronizes the surface presentation with every vertical refresh.</item>
+	/// <item><c>2</c>: Synchronizes the surface presentation with every 2nd vertical refresh.</item>
+	/// <item><c>3</c>: Synchronizes the surface presentation with every 3rd vertical refresh, and so on.</item>
+	/// </list>
+	/// Not every value is supported by every driver, so you should check the return value to see whether the requested setting is supported.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_SetWindowSurfaceVSync</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_SetWindowSurfaceVSync"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_SetWindowSurfaceVSync")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool SetWindowSurfaceVSync(Window window, int vsync);
+
+	/// <summary>Copies the surface associated with the given <paramref name="window"/> to the screen.</summary>
+	/// <param name="window">The window to update.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This is the function you use to reflect any changes to the surface on the screen.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_UpdateWindowSurface</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_UpdateWindowSurface"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_UpdateWindowSurface")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool UpdateWindowSurface(Window window);
 	#endregion
 }
