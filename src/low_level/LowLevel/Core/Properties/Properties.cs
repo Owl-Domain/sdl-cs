@@ -9,6 +9,7 @@ unsafe partial class SDL
 	/// <remarks>
 	/// This should release any resources associated with the given <paramref name="value"/> that are no longer needed.<br/>
 	/// This callback is set per-property, different properties in the same group can have different cleanup callbacks.<br/>
+	/// <br/>
 	/// This callback will be called during <see cref="SetPointerPropertyWithCleanup(PropertiesId, String, void*, CleanupPropertyCallback?, void*)"/>
 	/// if the function fails for any reason.<br/>
 	/// <br/>
@@ -18,6 +19,50 @@ unsafe partial class SDL
 	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_CleanupPropertyCallback"/>.
 	/// </remarks>
 	public delegate void CleanupPropertyCallback(void* userData, void* value);
+
+	/// <summary>Represents a delegate invoked by SDL to clean up a custom property value.</summary>
+	/// <param name="value">The pointer assigned to the property value to clean up.</param>
+	/// <remarks>
+	/// This is a special callback that will allow managed and local functions to be used for the
+	/// callback, however it will no longer be able to accept any custom <c>userData</c> values.<br/>
+	/// <br/>
+	/// This should release any resources associated with the given <paramref name="value"/> that are no longer needed.<br/>
+	/// This callback is set per-property, different properties in the same group can have different cleanup callbacks.<br/>
+	/// This callback will be called during <see cref="SetPointerPropertyWithCleanup(PropertiesId, String, void*, CleanupPropertyCallback?, void*)"/>
+	/// if the function fails for any reason.<br/>
+	/// <br/>
+	/// This callback is available since SDL 3.2.0 as <c>SDL_CleanupPropertyCallback</c>, and it may fire without
+	/// any locks held; if this is a concern, then the app should provide its own locking mechanism.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_CleanupPropertyCallback"/>.
+	/// </remarks>
+	public delegate void ManagedCleanupPropertyCallback(void* value);
+
+	/// <summary>Represents a delegate invoked by SDL when enumerating through a group of properties.</summary>
+	/// <param name="userData">The app defined pointer passed to the callback.</param>
+	/// <param name="properties">The group of properties that is being enumerated.</param>
+	/// <param name="name">A pointer to the UTF-8 encoded name of the currently enumerated property.</param>
+	/// <remarks>
+	/// This callback is available since SDL 3.2.0 as <c>SDL_EnumeratePropertiesCallback</c>,
+	/// a lock will be held on the given <paramref name="properties"/> during the enumeration.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_EnumeratePropertiesCallback"/>.
+	/// </remarks>
+	public delegate void EnumeratePropertyCallback(void* userData, PropertiesId properties, byte* name);
+
+	/// <summary>Represents a delegate invoked by SDL when enumerating through a group of properties.</summary>
+	/// <param name="properties">The group of properties that is being enumerated.</param>
+	/// <param name="name">A pointer to the UTF-8 encoded name of the currently enumerated property.</param>
+	/// <remarks>
+	/// This is a special callback that will allow managed and local functions to be used for the
+	/// callback, however it will no longer be able to accept any custom <c>userData</c> values.<br/>
+	/// <br/>
+	/// This callback is available since SDL 3.2.0 as <c>SDL_EnumeratePropertiesCallback</c>,
+	/// a lock will be held on the given <paramref name="properties"/> during the enumeration.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_EnumeratePropertiesCallback"/>.
+	/// </remarks>
+	public delegate void ManagedEnumeratePropertyCallback(PropertiesId properties, string name);
 	#endregion
 
 	#region Functions
@@ -372,6 +417,28 @@ unsafe partial class SDL
 	[return: MarshalAs(BoolType)]
 	public static partial bool SetPointerPropertyWithCleanup(PropertiesId properties, String name, void* value, CleanupPropertyCallback? callback, void* userData);
 
+	/// <summary>Sets a pointer property in a group of <paramref name="properties"/>, along with a cleanup function that is called when the property is deleted.</summary>
+	/// <param name="properties">The group of properties to modify.</param>
+	/// <param name="name">The name of the property to modify.</param>
+	/// <param name="value">The new value of the property, or <see langword="null"/> to delete the property.</param>
+	/// <param name="callback">The function to call when this property is deleted.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// The cleanup function <paramref name="callback"/> will also be called if setting the property fails for any reason.<br/>
+	/// For simply setting basic data types like numbers, bools, or strings use <see cref="SetNumberProperty(PropertiesId, String, long)"/>,
+	/// <see cref="SetBooleanProperty(PropertiesId, String, bool)"/> or <see cref="SetStringProperty(PropertiesId, String, String)"/> instead, as
+	/// those functions will handle cleanup on your behalf. This function is only for more complex, custom data.
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_SetPointerPropertyWithCleanup</c>, and it is thread-safe.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_SetPointerPropertyWithCleanup"/>.
+	/// </remarks>
+	public static bool SetPointerPropertyWithCleanup(PropertiesId properties, String name, void* value, ManagedCleanupPropertyCallback callback)
+	{
+		void* marker = CallbackManager.RegisterCleanupProperty(callback);
+		return SetPointerPropertyWithCleanup(properties, name, value, CallbackManager.CleanupProperty, marker);
+	}
+
 	/// <summary>Sets a string property in a group of <paramref name="properties"/>.</summary>
 	/// <param name="properties">The group of properties to modify.</param>
 	/// <param name="name">The name of the property to modify.</param>
@@ -412,6 +479,13 @@ unsafe partial class SDL
 		return SetPointerPropertyWithCleanup(properties, name, value, callback, userData);
 	}
 
+	/// <inheritdoc cref="SetPointerPropertyWithCleanup(PropertiesId, String, void*, ManagedCleanupPropertyCallback)"/>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool SetPointerProperty(PropertiesId properties, String name, void* value, ManagedCleanupPropertyCallback callback)
+	{
+		return SetPointerPropertyWithCleanup(properties, name, value, callback);
+	}
+
 	/// <inheritdoc cref="SetPointerPropertyWithCleanup(PropertiesId, String, void*, CleanupPropertyCallback?, void*)"/>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool SetProperty(PropertiesId properties, String name, void* value, CleanupPropertyCallback? callback, void* userData)
@@ -419,8 +493,67 @@ unsafe partial class SDL
 		return SetPointerPropertyWithCleanup(properties, name, value, callback, userData);
 	}
 
+	/// <inheritdoc cref="SetPointerPropertyWithCleanup(PropertiesId, String, void*, ManagedCleanupPropertyCallback)"/>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool SetProperty(PropertiesId properties, String name, void* value, ManagedCleanupPropertyCallback callback)
+	{
+		return SetPointerPropertyWithCleanup(properties, name, value, callback);
+	}
+
 	/// <inheritdoc cref="SetStringProperty(PropertiesId, String, String)"/>
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public static bool SetProperty(PropertiesId properties, String name, String value) => SetStringProperty(properties, name, value);
+	#endregion
+
+	#region Enumerate property functions
+	/// <summary>Enumerates the properties in a group of properties.</summary>
+	/// <param name="properties">The properties to enumerate.</param>
+	/// <param name="callback">The callback to invoke for each enumerated property.</param>
+	/// <param name="userData">The custom data to pass into the <paramref name="callback"/>.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_EnumerateProperties</c>, and it is thread-safe, 
+	/// a lock will be held on the given <paramref name="properties"/> while enumerating.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_EnumerateProperties"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_EnumerateProperties")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool EnumerateProperties(PropertiesId properties, EnumeratePropertyCallback callback, void* userData);
+
+	/// <summary>Enumerates all of the properties in the given group of <paramref name="properties"/>.</summary>
+	/// <param name="properties">The group of properties to enumerate.</param>
+	/// <param name="callback">The callback to invoke for each enumerated property.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_EnumerateProperties</c>, and it is thread-safe, 
+	/// a lock will be held on the given <paramref name="properties"/> while enumerating.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_EnumerateProperties"/>.
+	/// </remarks>
+	public static bool EnumerateProperties(PropertiesId properties, ManagedEnumeratePropertyCallback callback)
+	{
+		void* marker = CallbackManager.RegisterEnumerateProperty(callback);
+		try
+		{
+			return EnumerateProperties(properties, CallbackManager.EnumerateProperty, marker);
+		}
+		finally
+		{
+			CallbackManager.UnregisterEnumerateProperty(marker);
+		}
+	}
+
+	/// <summary>Enumerates all of the properties in the given group of <paramref name="properties"/>.</summary>
+	/// <param name="properties">The group of properties to enumerate.</param>
+	/// <returns>The list of the properties in the given group of <paramref name="properties"/>.</returns>
+	public static IReadOnlyList<string> GetProperties(PropertiesId properties)
+	{
+		List<string> names = [];
+
+		EnumerateProperties(properties, (p, name) => names.Add(name));
+		return names;
+	}
 	#endregion
 }
