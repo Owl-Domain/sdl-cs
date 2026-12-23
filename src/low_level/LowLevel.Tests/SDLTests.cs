@@ -92,6 +92,22 @@ public sealed class SDLTests
 			return null;
 		}
 
+		static bool Check(string functionName, string attempt)
+		{
+			if (functionName == attempt)
+				return true;
+
+			if (functionName.Equals(attempt, StringComparison.OrdinalIgnoreCase))
+				return true;
+
+			return false;
+		}
+
+		static string MakeReplacements(string value)
+		{
+			return value.Replace("Rectangle", "Rect");
+		}
+
 		functionName = functionName.Trim('_');
 
 		ReadOnlySpan<string?> checks =
@@ -107,10 +123,13 @@ public sealed class SDLTests
 			if (check is null)
 				continue;
 
-			if (functionName == check)
+			if (Check(functionName, check))
 				return true;
 
-			if (functionName.Equals(check, StringComparison.OrdinalIgnoreCase))
+			string modifiedFunction = MakeReplacements(functionName);
+			string modifiedCheck = MakeReplacements(check);
+
+			if (Check(modifiedFunction, modifiedCheck))
 				return true;
 		}
 
