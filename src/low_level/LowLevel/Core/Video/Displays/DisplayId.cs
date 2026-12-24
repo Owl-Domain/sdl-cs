@@ -18,6 +18,15 @@ partial class SDL
 
 		/// <inheritdoc/>
 		public bool IsValid => Id is not 0;
+
+		/// <summary>The current display mode.</summary>
+		public DisplayMode CurrentDisplayMode => GetCurrentDisplayMode(this);
+
+		/// <summary>The desktop display mode.</summary>
+		public DisplayMode DesktopDisplayMode => GetDesktopDisplayMode(this);
+
+		/// <summary>The name of the display.</summary>
+		public String Name => GetDisplayName(this);
 		#endregion
 
 		#region Constructors

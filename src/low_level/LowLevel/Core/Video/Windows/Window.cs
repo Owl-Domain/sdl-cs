@@ -22,6 +22,9 @@ partial class SDL
 
 		/// <summary>The id of the window.</summary>
 		public WindowId Id => GetWindowId(this);
+
+		/// <summary>The content scale relative to the pixel size of the current window.</summary>
+		public float DisplayScale => GetWindowDisplayScale(this);
 		#endregion
 
 		#region Constructors

@@ -254,6 +254,29 @@ partial class SDL
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	[return: MarshalAs(BoolType)]
 	public static partial bool SetWindowFocusable(Window window, [MarshalAs(BoolType)] bool focusable);
+
+	/// <summary>Gets the content scale relative to the pixel size of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the content scale for.</param>
+	/// <returns>
+	/// The content scale for the given <paramref name="window"/> or <c>0.0</c>
+	/// on failure, call <see cref="GetError"/> for more information.
+	/// </returns>
+	/// <remarks>
+	/// This is a combination of the window pixel density and the display content scale, and is the expected
+	/// scale for displaying content in this window. For example, if a <c>3840x2160</c> window had a display
+	/// scale of <c>2.0</c>, the user expects the content to take twice as many pixels and be the same physical
+	/// size as if it were being displayed in a <c>1920x1080</c> window with a display scale of <c>1.0</c>.<br/>
+	/// <br/>
+	/// Conceptually this value corresponds to the scale display setting, and is updated when that
+	/// setting is changed, or the window moves to a display with a different scale setting.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowDisplayScale</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowDisplayScale"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowDisplayScale")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial float GetWindowDisplayScale(Window window);
 	#endregion
 
 	#region Window surface functions
