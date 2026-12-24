@@ -367,4 +367,52 @@ partial class SDL
 	[return: MarshalAs(BoolType)]
 	public static partial bool UpdateWindowSurface(Window window);
 	#endregion
+
+	#region Screensaver functions
+	/// <summary>Checks whether the screensaver is currently enabled.</summary>
+	/// <returns><see langword="true"/> if the screensaver is currently enabled, <see langword="false"/> otherwise.</returns>
+	/// <remarks>
+	/// The screen saver is disabled by default, but this may be changed by <see cref="KnownHints.VideoAllowScreenSaver"/>.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_ScreenSaverEnabled</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_ScreenSaverEnabled"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_ScreenSaverEnabled")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool ScreenSaverEnabled();
+
+	/// <summary>Prevents the screen from being blanked by a screensaver.</summary>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// If you disable the screensaver, it is automatically re-enabled when SDL quits.<br/>
+	/// <br/>
+	/// The screen saver is disabled by default, but this may be changed by <see cref="KnownHints.VideoAllowScreenSaver"/>.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_DisableScreenSaver</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_DisableScreenSaver"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_DisableScreenSaver")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool DisableScreenSaver();
+
+	/// <summary>Allows the screen to be blanked by a screensaver.</summary>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// If you disable the screensaver, it is automatically re-enabled when SDL quits.<br/>
+	/// <br/>
+	/// The screen saver is disabled by default, but this may be changed by <see cref="KnownHints.VideoAllowScreenSaver"/>.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_EnableScreenSaver</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_EnableScreenSaver"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_EnableScreenSaver")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool EnableScreenSaver();
+	#endregion
 }

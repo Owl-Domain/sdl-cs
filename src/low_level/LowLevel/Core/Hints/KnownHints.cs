@@ -72,6 +72,19 @@ partial class SDL
 		/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_HINT_FRAMEBUFFER_ACCELERATION"/>.
 		/// </remarks>
 		public const string FrameBufferAcceleration = "SDL_FRAMEBUFFER_ACCELERATION";
+
+		/// <summary>A variable controlling whether the screensaver is enabled.</summary>
+		/// <remarks>
+		/// The variable can be set to the following values:
+		/// <list type="bullet">
+		/// <item><c>0</c>: Disable screensaver (default).</item>
+		/// <item><c>1</c>: Enable screensaver.</item>
+		/// </list>
+		/// This hint is available since SDL 3.2.0 as <c>SDL_HINT_VIDEO_ALLOW_SCREENSAVER</c>, and it should be set before SDL is initialized.<br/>
+		/// <br/>
+		/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_HINT_VIDEO_ALLOW_SCREENSAVER"/>.
+		/// </remarks>
+		public const string VideoAllowScreenSaver = "SDL_VIDEO_ALLOW_SCREENSAVER";
 		#endregion
 	}
 }
