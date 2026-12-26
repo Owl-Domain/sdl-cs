@@ -12,7 +12,7 @@ partial class SDL
 	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_FRect"/>.
 	/// </remarks>
 	[StructLayout(LayoutKind.Sequential)]
-	public readonly struct FRectangle : IRectangle<FRectangle, FPoint, float>
+	public readonly struct FRectangle : IRectangle<FRectangle, FPoint, FSize, float>
 	{
 		#region Fields
 		private readonly float _x, _y, _width, _height;
@@ -35,7 +35,7 @@ partial class SDL
 		public readonly FPoint Position => new(X, Y);
 
 		/// <inheritdoc/>
-		public readonly FPoint Size => new(Width, Height);
+		public readonly FSize Size => new(Width, Height);
 
 		/// <inheritdoc/>
 		/// <remarks>For consistency with SDL, this will allow zero sized rectangles.</remarks>
@@ -66,6 +66,17 @@ partial class SDL
 			_y = y;
 			_width = width;
 			_height = height;
+		}
+
+		/// <summary>Creates a new <see cref="FRectangle"/>.</summary>
+		/// <param name="position">The position of the rectangle.</param>
+		/// <param name="size">The size of the rectangle.</param>
+		public FRectangle(FPoint position, FSize size)
+		{
+			_x = position.X;
+			_y = position.Y;
+			_width = size.Width;
+			_height = size.Height;
 		}
 		#endregion
 

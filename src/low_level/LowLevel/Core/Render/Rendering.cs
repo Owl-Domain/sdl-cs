@@ -143,4 +143,92 @@ partial class SDL
 	[return: MarshalAs(BoolType)]
 	public static partial bool RenderClear(Renderer renderer);
 	#endregion
+
+	#region Renderer state functions
+	/// <summary>Gets the output size in pixels of the rendering context.</summary>
+	/// <param name="renderer">The rendering context.</param>
+	/// <param name="width">The width value in pixels.</param>
+	/// <param name="height">The height value in pixels.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This returns the true output size in pixels, ignoring any render targets or logical size and presentation. For the output size of the
+	/// current rendering target, with logical size adjustments, use <see cref="GetCurrentRenderOutputSize(Renderer, out int, out int)"/> instead.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetRenderOutputSize</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetRenderOutputSize"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetRenderOutputSize")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool GetRenderOutputSize(Renderer renderer, out int width, out int height);
+
+	/// <summary>Gets the output size in pixels of the rendering context.</summary>
+	/// <param name="renderer">The rendering context.</param>
+	/// <param name="size">The output size in pixels.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This returns the true output size in pixels, ignoring any render targets or logical size and presentation. For the output size of the
+	/// current rendering target, with logical size adjustments, use <see cref="GetCurrentRenderOutputSize(Renderer, out Size)"/> instead.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetRenderOutputSize</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetRenderOutputSize"/>.
+	/// </remarks>
+	public static bool GetRenderOutputSize(Renderer renderer, out Size size)
+	{
+		if (GetRenderOutputSize(renderer, out int width, out int height))
+		{
+			size = new(width, height);
+			return true;
+		}
+
+		size = default;
+		return false;
+	}
+
+	/// <summary>Gets the current output size in pixels of the rendering context.</summary>
+	/// <param name="renderer">The rendering context.</param>
+	/// <param name="width">The current width value in pixels.</param>
+	/// <param name="height">The current height value in pixels.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// If a rendering target is active, this will return the size of the rendering target in pixels, otherwise return
+	/// the value of <see cref="GetRenderOutputSize(Renderer, out int, out int)"/>. Rendering target or not, the output will
+	/// be adjusted by the current logical presentation state, dictated by SDL_SetRenderLogicalPresentation().<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetCurrentRenderOutputSize</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetCurrentRenderOutputSize"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetCurrentRenderOutputSize")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool GetCurrentRenderOutputSize(Renderer renderer, out int width, out int height);
+
+	/// <summary>Gets the current output size in pixels of the rendering context.</summary>
+	/// <param name="renderer">The rendering context.</param>
+	/// <param name="size">The current size in pixels.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// If a rendering target is active, this will return the size of the rendering target in pixels, otherwise return
+	/// the value of <see cref="GetRenderOutputSize(Renderer, out Size)"/>. Rendering target or not, the output will
+	/// be adjusted by the current logical presentation state, dictated by SDL_SetRenderLogicalPresentation().<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetCurrentRenderOutputSize</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetCurrentRenderOutputSize"/>.
+	/// </remarks>
+	public static bool GetCurrentRenderOutputSize(Renderer renderer, out Size size)
+	{
+		if (GetCurrentRenderOutputSize(renderer, out int width, out int height))
+		{
+			size = new(width, height);
+			return true;
+		}
+
+		size = default;
+		return false;
+	}
+	#endregion
 }

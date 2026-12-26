@@ -12,7 +12,7 @@ partial class SDL
 	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_Rect"/>.
 	/// </remarks>
 	[StructLayout(LayoutKind.Sequential)]
-	public readonly struct Rectangle : IRectangle<Rectangle, Point, int>
+	public readonly struct Rectangle : IRectangle<Rectangle, Point, Size, int>
 	{
 		#region Fields
 		private readonly int _x, _y, _width, _height;
@@ -35,7 +35,7 @@ partial class SDL
 		public readonly Point Position => new(X, Y);
 
 		/// <inheritdoc/>
-		public readonly Point Size => new(Width, Height);
+		public readonly Size Size => new(Width, Height);
 
 		/// <inheritdoc/>
 		public readonly bool IsEmpty => Width <= 0 || Height <= 0;
@@ -65,6 +65,17 @@ partial class SDL
 			_y = y;
 			_width = width;
 			_height = height;
+		}
+
+		/// <summary>Creates a new <see cref="Rectangle"/>.</summary>
+		/// <param name="position">The position of the rectangle.</param>
+		/// <param name="size">The size of the rectangle.</param>
+		public Rectangle(Point position, Size size)
+		{
+			_x = position.X;
+			_y = position.Y;
+			_width = size.Width;
+			_height = size.Height;
 		}
 		#endregion
 

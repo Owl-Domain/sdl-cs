@@ -8,14 +8,16 @@ partial class SDL
 	/// </summary>
 	/// <typeparam name="TSelf">The type of the rectangle itself.</typeparam>
 	/// <typeparam name="TPoint">The type of the point that the rectangle is related to.</typeparam>
-	/// <typeparam name="TNumber">The type of the values that the rectangle and point is made out of.</typeparam>
-	public interface IRectangle<TSelf, TPoint, TNumber> :
+	/// <typeparam name="TSize">The type of the size that the rectangle is related to.</typeparam>
+	/// <typeparam name="TNumber">The type of the values that the rectangle, point and size is made out of.</typeparam>
+	public interface IRectangle<TSelf, TPoint, TSize, TNumber> :
 #if NET7_0_OR_GREATER
 		IEqualityOperators<TSelf, TSelf, bool>,
 #endif
 		IEquatable<TSelf>
 		where TSelf : unmanaged, IEqualityOperators<TSelf, TSelf, bool>
 		where TPoint : unmanaged, IPoint<TPoint, TNumber>
+		where TSize : unmanaged, ISize<TSize, TNumber>
 		where TNumber : unmanaged, INumber<TNumber>
 	{
 		#region Properties
@@ -35,7 +37,7 @@ partial class SDL
 		TPoint Position { get; }
 
 		/// <summary>The size of the rectangle.</summary>
-		TPoint Size { get; }
+		TSize Size { get; }
 
 		/// <summary>Whether the rectangle is empty size-wise in at least one axis.</summary>
 		bool IsEmpty { get; }

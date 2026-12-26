@@ -1,6 +1,6 @@
 namespace OwlDomain.SDL3;
 
-partial class SDL
+unsafe partial class SDL
 {
 	#region Create window functions
 	/// <summary>Creates a window with the specified dimensions and <paramref name="flags"/>.</summary>
@@ -277,6 +277,286 @@ partial class SDL
 	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowDisplayScale")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial float GetWindowDisplayScale(Window window);
+
+	/// <summary>Gets the display mode to use when the given <paramref name="window"/> is visible at fullscreen.</summary>
+	/// <param name="window">The window to get the fullscreen display mode for.</param>
+	/// <returns>
+	/// The exclusive fullscreen display mode for the given <paramref name="window"/>,
+	/// or <see langword="null"/> for borderless fullscreen desktop mode.
+	/// </returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowFullscreenMode</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowFullscreenMode"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowFullscreenMode")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial DisplayMode GetWindowFullscreenMode(Window window);
+
+	/// <summary>Gets the aspect ratio of the client area for the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the aspect ratio for.</param>
+	/// <param name="minAspect">The minimum aspect ratio of the given <paramref name="window"/>.</param>
+	/// <param name="maxAspect">The maximum aspect ratio of the given <paramref name="window"/>.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowAspectRatio</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowAspectRatio"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowAspectRatio")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool GetWindowAspectRatio(Window window, out float minAspect, out float maxAspect);
+
+	/// <summary>Gets the size of the border decorations around the client area of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the border decoration size for.</param>
+	/// <param name="top">The size of the top border.</param>
+	/// <param name="left">The size of the left border.</param>
+	/// <param name="bottom">The size of the bottom border.</param>
+	/// <param name="right">The size of the right border.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// If this function fails (returns <see langword="false"/>), the size values will be initialized to <c>(0, 0, 0, 0)</c>, as if the window in question was borderless.<br/>
+	/// <br/>
+	/// This function may fail on systems where the window has not yet been decorated by the display server (for example, immediately after
+	/// calling <see cref="CreateWindow(PropertiesId)"/>). It is recommended that you wait at least until the window has been presented and
+	/// composited, so that the window system has a chance to decorate the window and provide the border dimensions to SDL.<br/>
+	/// <br/>
+	/// This function also returns <see langword="false"/> if getting the information is not supported.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowBordersSize</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowBordersSize"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowBordersSize")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool GetWindowBordersSize(Window window, out int top, out int left, out int bottom, out int right);
+
+	/// <summary>Gets the flags for the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the flags to.</param>
+	/// <returns>The flags associated with the given <paramref name="window"/>.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowFlags</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowFlags"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowFlags")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WindowFlags GetWindowFlags(Window window);
+
+	/// <summary>Gets the opacity of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the opacity for.</param>
+	/// <returns>
+	/// The opacity for the given <paramref name="window"/> (<c>0.0</c> for transparent, <c>1.0</c> for opaque),
+	/// <c>-1.0</c> for failure, call <see cref="GetError"/> for more information.
+	/// </returns>
+	/// <remarks>
+	/// If transparency isn't supported on the platform, then the opacity will be returned as <c>1.0</c> without an error.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowOpacity</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowOpacity"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowOpacity")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial float GetWindowOpacity(Window window);
+
+	/// <summary>Gets the parent of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the parent window for.</param>
+	/// <returns>The parent for the given <paramref name="window"/>, or <see langword="null"/> if the window doesn't have a parent.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowParent</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowParent"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowParent")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Window GetWindowParent(Window window);
+
+	/// <summary>Gets the pixel density of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the pixel density for.</param>
+	/// <returns>
+	/// The pixel density for the given <paramref name="window"/>, or <c>0.0</c>
+	/// for failure, call <see cref="GetError"/> for more information.
+	/// </returns>
+	/// <remarks>
+	/// This is a ratio of pixel size to window size. For example, if the window is
+	/// <c>1920x1080</c> and it has a high density back buffer of <c>3840x2160</c>
+	/// pixels, it would have a pixel density of <c>2.0</c>.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowPixelDensity</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowPixelDensity"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowPixelDensity")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial float GetWindowPixelDensity(Window window);
+
+	/// <summary>Gets the pixel format associated with the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the pixel format for.</param>
+	/// <returns>
+	/// The pixel format associated with the given <paramref name="window"/>, or
+	/// <see cref="PixelFormat.Unknown"/> on failure, call <see cref="GetError"/> for more information.
+	/// </returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowPixelFormat</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowPixelFormat"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowPixelFormat")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial PixelFormat GetWindowPixelFormat(Window window);
+
+	/// <summary>Gets the title for the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the title for.</param>
+	/// <returns>The title of the given <paramref name="window"/>, or an empty string if there is no title.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowTitle</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowTitle"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowTitle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial String GetWindowTitle(Window window);
+
+	/// <summary>Gets the position of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the position for.</param>
+	/// <param name="x">The horizontal position of the <paramref name="window"/>.</param>
+	/// <param name="y">The vertical position of the <paramref name="window"/>.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This is the current position of the window as last reported by the windowing system.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowPosition</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowPosition"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowPosition")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool GetWindowPosition(Window window, out int x, out int y);
+
+	/// <summary>Gets the position of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the position for.</param>
+	/// <param name="position">The position of the <paramref name="window"/>.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This is the current position of the window as last reported by the windowing system.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowPosition</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowPosition"/>.
+	/// </remarks>
+	public static bool GetWindowPosition(Window window, out Point position)
+	{
+		if (GetWindowPosition(window, out int x, out int y))
+		{
+			position = new(x, y);
+			return true;
+		}
+
+		position = default;
+		return false;
+	}
+
+	/// <summary>Gets the size of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the size for.</param>
+	/// <param name="width">The width of the given <paramref name="window"/>.</param>
+	/// <param name="height">The height of the given <paramref name="window"/>.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// The window pixel size may differ from its window coordinate size if the window is on a high pixel density display.
+	/// Use <see cref="GetWindowSizeInPixels(Window, out int, out int)"/> or <see cref="GetRenderOutputSize(Renderer, out int, out int)"/>
+	/// to get the real client area size in pixels.
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowSize</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowSize"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowSize")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool GetWindowSize(Window window, out int width, out int height);
+
+	/// <summary>Gets the size of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the size for.</param>
+	/// <param name="size">The size of the given <paramref name="window"/>.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// The window pixel size may differ from its window coordinate size if the window is on a high pixel density display.
+	/// Use <see cref="GetWindowSizeInPixels(Window, out Size)"/> or <see cref="GetRenderOutputSize(Renderer, out Size)"/>
+	/// to get the real client area size in pixels.
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowSize</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowSize"/>.
+	/// </remarks>
+	public static bool GetWindowSize(Window window, out Size size)
+	{
+		if (GetWindowSize(window, out int width, out int height))
+		{
+			size = new(width, height);
+			return true;
+		}
+
+		size = default;
+		return false;
+	}
+
+	/// <summary>Gets the client area size of the given <paramref name="window"/> in pixels.</summary>
+	/// <param name="window">The window to get the client area's pixel size for.</param>
+	/// <param name="width">The width of the given <paramref name="window"/>.</param>
+	/// <param name="height">The height of the given <paramref name="window"/>.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowSizeInPixels</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowSizeInPixels"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowSizeInPixels")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool GetWindowSizeInPixels(Window window, out int width, out int height);
+
+	/// <summary>Gets the client area size of the given <paramref name="window"/> in pixels.</summary>
+	/// <param name="window">The window to get the client area's pixel size for.</param>
+	/// <param name="size">The client area size of the given <paramref name="window"/>.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowSizeInPixels</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowSizeInPixels"/>.
+	/// </remarks>
+	public static bool GetWindowSizeInPixels(Window window, out Size size)
+	{
+		if (GetWindowSizeInPixels(window, out int width, out int height))
+		{
+			size = new(width, height);
+			return true;
+		}
+
+		size = default;
+		return false;
+	}
+
+	/// <summary>Gets the safe <paramref name="area"/> of the given <paramref name="window"/>.</summary>
+	/// <param name="window">The window to get the safe <paramref name="area"/> of.</param>
+	/// <param name="area">The client area of the given <paramref name="window"/> that is safe for interactive content.</param>
+	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <remarks>
+	/// Some devices have portions of the screen which are partially obscured or not interactive, possibly due to on-screen controls, curved
+	/// edges, camera notches, TV overscan, etc. This function provides the area of the window which is safe to have interactable content.
+	/// You should continue rendering into the rest of the window, but it should not contain visually important or interactable content.<br/>
+	/// <br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindowSafeArea</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindowSafeArea"/>.
+	/// </remarks>
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindowSafeArea")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	[return: MarshalAs(BoolType)]
+	public static partial bool GetWindowSafeArea(Window window, out Rectangle area);
 	#endregion
 
 	#region Window surface functions
@@ -391,51 +671,85 @@ partial class SDL
 	public static partial bool UpdateWindowSurface(Window window);
 	#endregion
 
-	#region Screensaver functions
-	/// <summary>Checks whether the screensaver is currently enabled.</summary>
-	/// <returns><see langword="true"/> if the screensaver is currently enabled, <see langword="false"/> otherwise.</returns>
+	#region Get windows functions
+	/// <summary>Gets a list of the valid windows.</summary>
+	/// <param name="count">The amount of windows returned.</param>
+	/// <returns>
+	/// A pointer to the array filled with the window. You should call <see cref="Free"/> when the pointer is no longer needed.<br/>
+	/// <br/>
+	/// The pointer may be <see langword="null"/> if the function failed, call <see cref="GetError"/> for more information.
+	/// </returns>
 	/// <remarks>
-	/// The screen saver is disabled by default, but this may be changed by <see cref="KnownHints.VideoAllowScreenSaver"/>.<br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindows</c>, and it should only be called on the main thread.<br/>
 	/// <br/>
-	/// This function is available since SDL 3.2.0 as <c>SDL_ScreenSaverEnabled</c>, and it should only be called on the main thread.<br/>
-	/// <br/>
-	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_ScreenSaverEnabled"/>.
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindows"/>.
 	/// </remarks>
-	[LibraryImport(LibName, EntryPoint = "SDL_ScreenSaverEnabled")]
+	[LibraryImport(LibName, EntryPoint = "SDL_GetWindows")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool ScreenSaverEnabled();
+	public static partial Window* GetWindows(out int count);
 
-	/// <summary>Prevents the screen from being blanked by a screensaver.</summary>
-	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <summary>Gets a list of the valid windows.</summary>
+	/// <param name="memory">
+	/// A pointer to the array filled with the windows. You should call <see cref="Free"/> when the pointer is no longer needed.<br/>
+	/// <br/>
+	/// The pointer may be <see langword="null"/> if the function failed, call <see cref="GetError"/> for more information.
+	/// </param>
+	/// <returns>A list of the valid windows.</returns>
 	/// <remarks>
-	/// If you disable the screensaver, it is automatically re-enabled when SDL quits.<br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindows</c>, and it should only be called on the main thread.<br/>
 	/// <br/>
-	/// The screen saver is disabled by default, but this may be changed by <see cref="KnownHints.VideoAllowScreenSaver"/>.<br/>
-	/// <br/>
-	/// This function is available since SDL 3.2.0 as <c>SDL_DisableScreenSaver</c>, and it should only be called on the main thread.<br/>
-	/// <br/>
-	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_DisableScreenSaver"/>.
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindows"/>.
 	/// </remarks>
-	[LibraryImport(LibName, EntryPoint = "SDL_DisableScreenSaver")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool DisableScreenSaver();
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static ReadOnlySpan<Window> GetWindows(out void* memory)
+	{
+		memory = GetWindows(out int count);
+		return new(memory, count);
+	}
 
-	/// <summary>Allows the screen to be blanked by a screensaver.</summary>
-	/// <returns><see langword="true"/> on success, <see langword="false"/> on failure, call <see cref="GetError"/> for more information.</returns>
+	/// <summary>Gets a list of the valid windows.</summary>
+	/// <param name="error">The error message from <see cref="GetError"/> in case of a failure.</param>
+	/// <returns>
+	/// A list of the valid windows.<br/>
+	/// <br/>
+	/// The returned array is a copy of the array returned by SDL, and it does not require any manual cleanup on your part.
+	/// </returns>
 	/// <remarks>
-	/// If you disable the screensaver, it is automatically re-enabled when SDL quits.<br/>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindows</c>, and it should only be called on the main thread.<br/>
 	/// <br/>
-	/// The screen saver is disabled by default, but this may be changed by <see cref="KnownHints.VideoAllowScreenSaver"/>.<br/>
-	/// <br/>
-	/// This function is available since SDL 3.2.0 as <c>SDL_EnableScreenSaver</c>, and it should only be called on the main thread.<br/>
-	/// <br/>
-	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_EnableScreenSaver"/>.
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindows"/>.
 	/// </remarks>
-	[LibraryImport(LibName, EntryPoint = "SDL_EnableScreenSaver")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	[return: MarshalAs(BoolType)]
-	public static partial bool EnableScreenSaver();
+	public static ReadOnlySpan<Window> GetWindows(out string? error)
+	{
+		Window* memory = GetWindows(out int count);
+		if (memory is null)
+		{
+			error = GetError();
+			return [];
+		}
+
+		Window[] windows = new Window[count];
+		ReadOnlySpan<Window> span = new(memory, count);
+
+		span.CopyTo(windows);
+		Free(memory);
+
+		error = null;
+		return windows;
+	}
+
+	/// <summary>Gets a list of the valid windows.</summary>
+	/// <returns>
+	/// A list of the valid windows.<br/>
+	/// <br/>
+	/// The returned array is a copy of the array returned by SDL, and it does not require any manual cleanup on your part.
+	/// </returns>
+	/// <remarks>
+	/// This function is available since SDL 3.2.0 as <c>SDL_GetWindows</c>, and it should only be called on the main thread.<br/>
+	/// <br/>
+	/// Wiki: <seealso href="https://wiki.libsdl.org/SDL3/SDL_GetWindows"/>.
+	/// </remarks>
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static ReadOnlySpan<Window> GetWindows() => GetWindows(out string? _);
 	#endregion
 }
